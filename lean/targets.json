@@ -24,6 +24,30 @@
           "value": "该恒等式把整行带符号系数的二阶加权和化为行指标的线性表达式。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive row hypothesis makes the j = 0 term zero. The negative boundary j = −(n+1) contributes −1 at k = 0. The first admissible row is n = 2 and its moment equals 1. Both endpoints are included.",
+        "correspondence": {
+          "conclusion": "The full signed row moment with weights k² equals −(2n−5), computed in the integers and cast to ℚ.",
+          "correspondence": "The source manuscript and both language payloads agree with the original identities. The formal Target.lean retains the coefficient, row domain, inclusive endpoint, square weight and signed value.",
+          "definitions": "The signed coefficient at −k comes from the formal Laurent sum over all integers. The Lean summand uses integer powers and its finsum sums each finitely supported coefficient.",
+          "hypotheses": "All integer rows n ≥ 2 are represented by natural numbers with 2 ≤ n. The columns run from 0 through the floor-squared bound.",
+          "reviewer": "site-review-WVicuqUeDQXOkK22nepTIu5NXHDPZ8tlPH2hkHG24KQ",
+          "scope": "One full conjunct-free conjecture, Formula (4), with the coefficient definition in Formula (1). The Ma–Zhang written proof and TrureTuring formalization both cover its entire range.",
+          "source_statement": "OEIS A391810 revision 39, Formula (4), asserts the complete signed second moment for n ≥ 2. Formula (1) supplies the row definition."
+        },
+        "dependencies": "A391810 revision 39, Formulas (1) and (4), and revision 2 history fix the origin. Ma–Zhang v4, Lemma 1 and Corollary 5 supply the written proof. The target uses Mathlib LaurentSeries, Hahn-series summability and finite sums.",
+        "domains": "The row and column indices are natural numbers after the source inequalities. The Laurent exponents and outer summation index are integers. The coefficient field is ℚ.",
+        "evidence": {
+          "audit_sha256": "fd2808920c74344685c56019fc3ee372ebac8b19db3d753edcabd584819420e5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "43e7d592e1cb9f66ed8ea44b6cbfc3af20ab2bb61c09343e12070e34c933075a"
+        },
+        "nonvacuity": "The n = 2 case is admissible and gives the source row (−1, 1). For every admissible row the Laurent family has a uniform lower exponent bound and finite support at each coefficient.",
+        "preparer": "site-publication-16cc6fc02622c0c853f42780979eae04203da320",
+        "reviewer": "site-review-WVicuqUeDQXOkK22nepTIu5NXHDPZ8tlPH2hkHG24KQ",
+        "source_sha256": "02d60abbcfd82109cdb66e650705f17b0919e6666537b27f26ddebea0dea794b",
+        "target_digest": "96d576b6949c142cb143cdfd49701ae7fc51d032f573f52dda3cda8aee441c2b"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "16cc6fc02622c0c853f42780979eae04203da320",
         "sha256": "02d60abbcfd82109cdb66e650705f17b0919e6666537b27f26ddebea0dea794b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "96d576b6949c142cb143cdfd49701ae7fc51d032f573f52dda3cda8aee441c2b"
     }
   }
