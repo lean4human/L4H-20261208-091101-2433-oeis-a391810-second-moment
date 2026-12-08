@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j = −(n + 1) the inverse gives constant coefficient −1. Positive j and j < −(n + 1) have no nonpositive coefficients.",
+      "clause": "laurent-column",
+      "conclusion": "Each source coefficient is the corresponding coefficientwise finite sum.",
+      "definitions": "The monomial is HahnSeries.single j 1 over ℚ. Integer powers are taken in LaurentSeries ℚ and the coefficient is read at −k.",
+      "dependencies": "HahnSeries.SummableFamily.coeff_hsum gives the coefficientwise sum. Ma and Zhang v4, Lemma 1 gives the finite polynomial representation.",
+      "hypotheses": "For an admissible row, the j = 0 term vanishes and the nonzero-index binomials are nonzero.",
+      "nonvacuity": "The least exponents are j for j > 0 and h(h−n−1) for j = −h < 0. They are uniformly bounded below and diverge in both tails.",
+      "quantifiers": "The outer sum is indexed by every integer j for each row and column.",
+      "scope_and_credit": "A391810 revision 39, Formula (1), gives the shared coefficient definition for Formula (4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 2 is included. n = 1 is outside the stated range.",
+      "clause": "row-domain",
+      "conclusion": "Both parities and all row sizes in the source range are covered.",
+      "definitions": "The natural row index is cast to ℤ for the exponent n+j and the signed right-hand side.",
+      "dependencies": "The OEIS OFFSET and Formula (1) use positive row indices, and Formula (4) specifies the stronger lower bound.",
+      "hypotheses": "The only row hypothesis is 2 ≤ n, which implies positivity for the bilateral Laurent definition and includes the first applicable row.",
+      "nonvacuity": "n = 2 is a concrete witness of the hypothesis.",
+      "quantifiers": "The row quantifier covers every integer n ≥ 2 via its natural-number representative.",
+      "scope_and_credit": "The threshold is exactly the one in Hanna’s Formula (4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the range is {0, 1}. At n = 4 the range is {0, 1, 2, 3, 4}.",
+      "clause": "inclusive-bound",
+      "conclusion": "The finite sum includes both column endpoints.",
+      "definitions": "Natural division implements the floor of (n+1)/2 before squaring. Finset.range of B_n+1 includes B_n.",
+      "dependencies": "Ma and Zhang v4, Lemma 1 proves the same row support, including cancellation in even rows.",
+      "hypotheses": "The range is determined solely by n via (n+1)/2 evaluated in ℕ, so no unstated bound on n or k enters.",
+      "nonvacuity": "Every admissible row has B_n ≥ 1, with both endpoints present.",
+      "quantifiers": "Each admissible row sums over all integer columns from 0 to B_n, represented by natural numbers.",
+      "scope_and_credit": "The endpoint is the one in A391810 revision 39, Formulas (1) and (4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term has weight zero. Row 2 has coefficients −1 and 1 and its moment is 1.",
+      "clause": "signed-second-moment",
+      "conclusion": "The target is the second coefficient moment k²T(n,k) summed across the row.",
+      "definitions": "The rational square of the column index multiplies the signed rational Laurent coefficient.",
+      "dependencies": "Ma and Zhang v4, Corollary 5 computes the second Euler derivative of the finite row polynomial at one.",
+      "hypotheses": "The row and column conventions come from Formula (1).",
+      "nonvacuity": "In row 2, the k = 1 term contributes 1, which already distinguishes the second moment from the zero full row sum.",
+      "quantifiers": "The equality is required for each n ≥ 2 and weights every term up to B_n.",
+      "scope_and_credit": "Paul D. Hanna posed Formula (4). The other A391810 formulas and comments ask distinct claims.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The values are 1 at n = 2 and −1 at n = 3.",
+      "clause": "integer-right-side",
+      "conclusion": "The integer right side is 5 − 2n for every admissible n. Casting after negation preserves this signed value in the coefficient field ℚ.",
+      "definitions": "Multiplication by two, subtraction of five and negation occur in ℤ, followed by the rational cast.",
+      "dependencies": "Ma and Zhang v4, Corollary 5 gives n²−3(n−1)²+2(n−2)² = 5−2n, with the n = 2 boundary covered.",
+      "hypotheses": "The same natural row index is used on both sides.",
+      "nonvacuity": "The first admissible row exercises subtraction with a negative intermediate value.",
+      "quantifiers": "The specified signed value is used for every row n ≥ 2.",
+      "scope_and_credit": "The formula retains Hanna’s original sign and exact right-hand side.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "43e7d592e1cb9f66ed8ea44b6cbfc3af20ab2bb61c09343e12070e34c933075a",
+  "repository": "lean4human/L4H-20261208-091101-2433-oeis-a391810-second-moment",
+  "reviewer_operation": "site-review-WVicuqUeDQXOkK22nepTIu5NXHDPZ8tlPH2hkHG24KQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Formula (1) defines the signed coefficients of the bilateral series expanded formally at zero. Formula (4) specifies one equality for all n ≥ 2, with inclusive columns 0 through floor((n+1)/2)², square weights, and signed integer value −(2n−5). All of these clauses occur in the frozen manuscript and target. The revision history confirms Hanna’s authorship, and Ma and Zhang’s Lemma 1 and Corollary 5 prove that exact equality.",
+  "source_digest": "02d60abbcfd82109cdb66e650705f17b0919e6666537b27f26ddebea0dea794b",
+  "target_id": "proposition"
+}

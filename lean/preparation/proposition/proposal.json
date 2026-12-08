@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).",
+      "id": "laurent-column",
+      "lean_fragment": "∑ᶠ j : ℤ, (monomial j * (1 - monomial j) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $n\\ge 2$",
+      "id": "row-domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2$",
+      "id": "inclusive-bound",
+      "lean_fragment": "Finset.range (((n + 1) / 2)^2 + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{k=0}^{B_n} k^2 T(n,k)=-(2n-5).",
+      "id": "signed-second-moment",
+      "lean_fragment": "(∑ k ∈ Finset.range (((n + 1) / 2)^2 + 1), (k : ℚ)^2 * rowEntry n k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $2n-5$ uses integer subtraction.",
+      "id": "integer-right-side",
+      "lean_fragment": "((-(2 * (n : ℤ) - 5) : ℤ) : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-16cc6fc02622c0c853f42780979eae04203da320",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the signed sum of the coefficients weighted by the square of the column index across the entire inclusive row. It equals 5 − 2n for each integer n ≥ 2.",
+      "credit": "Paul D. Hanna introduced Formula (4) in OEIS A391810 revision 2 on December 21, 2025. Revision 39 retains it. Haobo Ma and Wenlin Zhang prove the coefficient bridge and the identity in Lemma 1 and Corollary 5 of their version 4 note, DOI 10.5281/zenodo.23885969. TrureTuring contributors formalized the full identity as HannaLaurentSecondMoment.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Paul D. Hanna asked for the exact second moment of the signed coefficients in each row of OEIS A391810, whose rows arise from a bilateral formal Laurent expansion.",
+      "statement": "For each positive integer $n$, set $B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2$. Form the bilateral formal Laurent series at $x=0$\n$$S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).$$\nThus the $n$th row of A391810 consists of the coefficients $T(n,k)$ for $0\\le k\\le B_n$. Prove that for every integer $n\\ge 2$,\n$$\\sum_{k=0}^{B_n} k^2 T(n,k)=-(2n-5).$$",
+      "title": "Hanna’s full Laurent row second moment (OEIS A391810, Formula (4))"
+    },
+    "zh": {
+      "contribution": "对每个整数 n ≥ 2，目标把整行系数按列指标的平方加权，求和包含两个端点，结果为 5 − 2n。",
+      "credit": "Paul D. Hanna 于 2025 年 12 月 21 日在 OEIS A391810 第 2 版提出公式（4），第 39 版保留该猜想。Haobo Ma 与 Wenlin Zhang 的第 4 版笔记在引理 1 和推论 5 证明系数转换和恒等式，DOI 为 10.5281/zenodo.23885969。TrureTuring 贡献者在提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的 HannaLaurentSecondMoment.result 中形式化完整恒等式。",
+      "motivation": "Paul D. Hanna 在 OEIS A391810 中猜测由双向形式 Laurent 展开得到的每行带符号系数的二阶加权和。",
+      "statement": "对每个正整数 $n$，令 $B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2$。在 $x=0$ 处形成双向的形式 Laurent 级数\n$$S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x)。$$\nA391810 的第 $n$ 行由 $0\\le k\\le B_n$ 的系数 $T(n,k)$ 组成。证明对每个整数 $n\\ge 2$，\n$$\\sum_{k=0}^{B_n} k^2 T(n,k)=-(2n-5)。$$",
+      "title": "Hanna 的 OEIS A391810 公式（4）全行 Laurent 系数二阶加权和"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091101-2433-oeis-a391810-second-moment",
+  "review_scope": {
+    "boundary_cases": "The positive row hypothesis makes the j = 0 term zero. The negative boundary j = −(n+1) contributes −1 at k = 0. The first admissible row is n = 2 and its moment equals 1. Both endpoints are included.",
+    "correspondence": {
+      "conclusion": "The full signed row moment with weights k² equals −(2n−5), computed in the integers and cast to ℚ.",
+      "correspondence": "The source manuscript and both language payloads agree with the original identities. The formal Target.lean retains the coefficient, row domain, inclusive endpoint, square weight and signed value.",
+      "definitions": "The signed coefficient at −k comes from the formal Laurent sum over all integers. The Lean summand uses integer powers and its finsum sums each finitely supported coefficient.",
+      "hypotheses": "All integer rows n ≥ 2 are represented by natural numbers with 2 ≤ n. The columns run from 0 through the floor-squared bound.",
+      "reviewer": "site-review-WVicuqUeDQXOkK22nepTIu5NXHDPZ8tlPH2hkHG24KQ",
+      "scope": "One full conjunct-free conjecture, Formula (4), with the coefficient definition in Formula (1). The Ma–Zhang written proof and TrureTuring formalization both cover its entire range.",
+      "source_statement": "OEIS A391810 revision 39, Formula (4), asserts the complete signed second moment for n ≥ 2. Formula (1) supplies the row definition."
+    },
+    "dependencies": "A391810 revision 39, Formulas (1) and (4), and revision 2 history fix the origin. Ma–Zhang v4, Lemma 1 and Corollary 5 supply the written proof. The target uses Mathlib LaurentSeries, Hahn-series summability and finite sums.",
+    "domains": "The row and column indices are natural numbers after the source inequalities. The Laurent exponents and outer summation index are integers. The coefficient field is ℚ.",
+    "nonvacuity": "The n = 2 case is admissible and gives the source row (−1, 1). For every admissible row the Laurent family has a uniform lower exponent bound and finite support at each coefficient.",
+    "preparer": "site-publication-16cc6fc02622c0c853f42780979eae04203da320",
+    "reviewer": "site-review-WVicuqUeDQXOkK22nepTIu5NXHDPZ8tlPH2hkHG24KQ",
+    "source_sha256": "02d60abbcfd82109cdb66e650705f17b0919e6666537b27f26ddebea0dea794b",
+    "target_digest": "96d576b6949c142cb143cdfd49701ae7fc51d032f573f52dda3cda8aee441c2b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A391810, revision 39 (February 3, 2026), FORMULA (%F), item (4). Item (1) defines T(n,k) and the inclusive row endpoint.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed Formula (4). In version 4 of their note, Haobo Ma and Wenlin Zhang give a written proof in Corollary 5. Lemma 1 identifies each bilateral Laurent coefficient with the corresponding integer polynomial coefficient, with support through the same inclusive bound. Corollary 5 applies the square of the Euler operator, giving 5 − 2n for all n ≥ 2. The TrureTuring contributors formalized Formula (4) in HannaLaurentSecondMoment.result.",
+    "revision": "16cc6fc02622c0c853f42780979eae04203da320",
+    "sha256": "02d60abbcfd82109cdb66e650705f17b0919e6666537b27f26ddebea0dea794b"
+  },
+  "source_digest": "02d60abbcfd82109cdb66e650705f17b0919e6666537b27f26ddebea0dea794b",
+  "sources": {
+    "README.md": {
+      "sha256": "02d60abbcfd82109cdb66e650705f17b0919e6666537b27f26ddebea0dea794b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.HahnSeries.Summable\n\nopen scoped BigOperators\n\n/-- OEIS A391810, revision 39, Formula (4). -/\ndef wishpool_target_prop : Prop :=\n  let monomial (j : ℤ) : LaurentSeries ℚ := HahnSeries.single j 1\n  let rowEntry (n k : ℕ) : ℚ :=\n    ∑ᶠ j : ℤ, (monomial j * (1 - monomial j) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))\n  ∀ n : ℕ, 2 ≤ n →\n    (∑ k ∈ Finset.range (((n + 1) / 2)^2 + 1), (k : ℚ)^2 * rowEntry n k) =\n      ((-(2 * (n : ℤ) - 5) : ℤ) : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "96d576b6949c142cb143cdfd49701ae7fc51d032f573f52dda3cda8aee441c2b"
+  },
+  "target_id": "proposition"
+}
