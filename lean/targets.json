@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-091101-2433-oeis-a391810-second-moment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, set $B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2$. Form the bilateral formal Laurent series at $x=0$\n$$S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).$$\nThus the $n$th row of A391810 consists of the coefficients $T(n,k)$ for $0\\le k\\le B_n$. Prove that for every integer $n\\ge 2$,\n$$\\sum_{k=0}^{B_n} k^2 T(n,k)=-(2n-5).$$",
+          "title": "Hanna’s full Laurent row second moment (OEIS A391810, Formula (4))",
+          "value": "The identity gives an exact linear expression in the row index for the second moment of the complete signed coefficient row."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2$。在 $x=0$ 处形成双向的形式 Laurent 级数\n$$S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x)。$$\nA391810 的第 $n$ 行由 $0\\le k\\le B_n$ 的系数 $T(n,k)$ 组成。证明对每个整数 $n\\ge 2$，\n$$\\sum_{k=0}^{B_n} k^2 T(n,k)=-(2n-5)。$$",
+          "title": "Hanna 的 OEIS A391810 公式（4）全行 Laurent 系数二阶加权和",
+          "value": "该恒等式把整行带符号系数的二阶加权和化为行指标的线性表达式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A391810, revision 39 (February 3, 2026), FORMULA (%F), item (4). Item (1) defines T(n,k) and the inclusive row endpoint.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed Formula (4). In version 4 of their note, Haobo Ma and Wenlin Zhang give a written proof in Corollary 5. Lemma 1 identifies each bilateral Laurent coefficient with the corresponding integer polynomial coefficient, with support through the same inclusive bound. Corollary 5 applies the square of the Euler operator, giving 5 − 2n for all n ≥ 2. The TrureTuring contributors formalized Formula (4) in HannaLaurentSecondMoment.result.",
+        "revision": "16cc6fc02622c0c853f42780979eae04203da320",
+        "sha256": "02d60abbcfd82109cdb66e650705f17b0919e6666537b27f26ddebea0dea794b"
+      },
+      "state": "preparing",
+      "target_digest": "96d576b6949c142cb143cdfd49701ae7fc51d032f573f52dda3cda8aee441c2b"
+    }
+  }
 }
